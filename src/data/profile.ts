@@ -14,10 +14,8 @@ export const profile = {
 
   interests: [
     'Artificial Intelligence',
-    'Embodied Intelligence',
-    'Multimodal Models',
     'Agent',
-    'Spatial Computing',
+    'Skill Self Evolution',
   ],
 
   education: [
