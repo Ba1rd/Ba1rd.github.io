@@ -55,11 +55,11 @@ textarea {
 }
 
 .navbar {
-  --navbar-rule-width: 3px;
+  --navbar-rule-width: 1px;
   position: sticky;
   top: 0;
   z-index: 20;
-  border-bottom: var(--navbar-rule-width) double #9a9fa4;
+  border-bottom: var(--navbar-rule-width) solid var(--line);
   background: rgba(255, 255, 255, 0.96);
   backdrop-filter: blur(8px);
 }
@@ -112,7 +112,7 @@ textarea {
   left: 0;
   right: 0;
   bottom: calc(-1 * var(--navbar-rule-width));
-  height: var(--navbar-rule-width);
+  height: 2px;
   background: var(--link);
   transform: scaleX(0);
   transform-origin: center;
@@ -297,20 +297,6 @@ textarea {
 .article-card-main time {
   color: var(--muted);
   font-size: 13px;
-}
-
-.article-card-info {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 12px;
-  color: var(--muted);
-  font-size: 13px;
-}
-
-.article-number {
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
 }
 
 .article-card h2 {

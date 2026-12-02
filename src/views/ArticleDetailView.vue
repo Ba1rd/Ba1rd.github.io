@@ -6,7 +6,6 @@
       <h1>{{ article.title }}</h1>
 
       <div class="article-meta">
-        <span class="article-number">No. {{ String(article.number).padStart(3, '0') }}</span>
         <time :datetime="article.date">{{ formatDate(article.date) }}</time>
         <span v-for="tag in article.tags" :key="tag">{{ tag }}</span>
       </div>

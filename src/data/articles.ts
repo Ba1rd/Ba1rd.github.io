@@ -8,7 +8,7 @@ const articleModules = import.meta.glob('../content/articles/*.md', {
 
 function filenameToSlug(path: string) {
   const filename = path.split('/').pop() ?? ''
-  return filename.replace(/\.md$/, '')
+  return filename.replace(/\.md$/, '').replace(/^\d+-/, '')
 }
 
 function parseScalar(value: string) {
@@ -83,10 +83,6 @@ export const articles: Article[] = Object.entries(articleModules)
     }
   })
   .sort((a, b) => b.date.localeCompare(a.date))
-  .map((article, index, sortedArticles) => ({
-    ...article,
-    number: sortedArticles.length - index,
-  }))
 
 export function getArticleBySlug(slug: string) {
   return articles.find((article) => article.slug === slug)
