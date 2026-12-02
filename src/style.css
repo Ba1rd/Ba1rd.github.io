@@ -55,10 +55,11 @@ textarea {
 }
 
 .navbar {
+  --navbar-rule-width: 3px;
   position: sticky;
   top: 0;
   z-index: 20;
-  border-bottom: 1px solid var(--line);
+  border-bottom: var(--navbar-rule-width) double #9a9fa4;
   background: rgba(255, 255, 255, 0.96);
   backdrop-filter: blur(8px);
 }
@@ -80,12 +81,16 @@ textarea {
 
 .nav-links {
   display: grid;
+  align-self: stretch;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   width: 156px;
 }
 
 .nav-link {
   position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   color: #596066;
   font-size: 15px;
   padding: 20px 0 18px;
@@ -106,8 +111,8 @@ textarea {
   position: absolute;
   left: 0;
   right: 0;
-  bottom: -1px;
-  height: 2px;
+  bottom: calc(-1 * var(--navbar-rule-width));
+  height: var(--navbar-rule-width);
   background: var(--link);
   transform: scaleX(0);
   transform-origin: center;
@@ -529,6 +534,10 @@ textarea {
 
   .nav-link {
     padding: 9px 0 7px;
+  }
+
+  .nav-link::after {
+    bottom: calc(-8px - var(--navbar-rule-width));
   }
 
   .content-section {
