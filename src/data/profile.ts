@@ -24,6 +24,11 @@ export const profile = {
       department: '信息工程学院 · 软件工程',
       period: '2023 — Present',
     },
+    {
+      school: '江苏省邗江中学',
+      department: '高中',
+      period: '2020 — 2023',
+    },
   ],
 
   projects: [
