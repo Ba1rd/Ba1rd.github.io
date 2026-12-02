@@ -7,5 +7,6 @@ export interface ArticleMeta {
 }
 
 export interface Article extends ArticleMeta {
+  number: number
   content: string
 }

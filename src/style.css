@@ -299,6 +299,20 @@ textarea {
   font-size: 13px;
 }
 
+.article-card-info {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.article-number {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
 .article-card h2 {
   margin: 4px 0 4px;
   color: var(--heading);

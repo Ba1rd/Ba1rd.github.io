@@ -83,6 +83,10 @@ export const articles: Article[] = Object.entries(articleModules)
     }
   })
   .sort((a, b) => b.date.localeCompare(a.date))
+  .map((article, index, sortedArticles) => ({
+    ...article,
+    number: sortedArticles.length - index,
+  }))
 
 export function getArticleBySlug(slug: string) {
   return articles.find((article) => article.slug === slug)

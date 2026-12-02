@@ -12,7 +12,10 @@
         class="article-card"
       >
         <div class="article-card-main">
-          <time>{{ formatDate(article.date) }}</time>
+          <div class="article-card-info">
+            <span class="article-number">No. {{ String(article.number).padStart(3, '0') }}</span>
+            <time :datetime="article.date">{{ formatDate(article.date) }}</time>
+          </div>
           <h2>{{ article.title }}</h2>
           <p>{{ article.summary }}</p>
         </div>
