@@ -1,5 +1,9 @@
 <template>
   <div class="container page">
+    <header class="page-header">
+      <h1>所思，琐思，索思</h1>
+    </header>
+
     <div v-if="articles.length" class="article-list">
       <RouterLink
         v-for="article in articles"

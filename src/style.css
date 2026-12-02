@@ -156,7 +156,7 @@ textarea {
 .section-title {
   margin: 0;
   color: var(--heading);
-  font-size: 22px;
+  font-size: 26px;
   line-height: 1.35;
   font-weight: 600;
 }
@@ -245,7 +245,8 @@ textarea {
 }
 
 .page-header h1 {
-  font-size: 34px;
+  font-size: 30px;
+  font-weight: 700;
 }
 
 .page-header > p:last-child {
@@ -545,7 +546,7 @@ textarea {
   }
 
   .section-title {
-    font-size: 20px;
+    font-size: 24px;
   }
 
   .page {
@@ -555,6 +556,10 @@ textarea {
 
   .page-header {
     margin-bottom: 26px;
+  }
+
+  .page-header h1 {
+    font-size: 28px;
   }
 
   .article-card {
