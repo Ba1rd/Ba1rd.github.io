@@ -21,6 +21,6 @@
 import { profile } from '../data/profile'
 import { articles } from '../data/articles'
 
-const frameworkVersion = '1.1'
+const frameworkVersion = '1.2'
 const latestArticle = articles[0]
 </script>
