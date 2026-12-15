@@ -10,13 +10,15 @@
             v-for="link in profile.links"
             :key="link.label"
             :href="link.url"
+            :title="link.address"
+            :aria-description="link.address"
             :target="link.url.startsWith('https:') ? '_blank' : undefined"
             rel="noreferrer"
           >
             <svg v-if="link.label === 'GitHub'" class="icon" viewBox="0 0 24 24" aria-hidden="true">
               <path d="M9 22v-3.5c-4.5 1.5-4.5-2.5-6.5-3M15 22v-3.7c0-1-.3-1.7-.9-2.3 3.1-.4 6.9-1.5 6.9-7 0-1.5-.5-2.7-1.5-3.7.3-1 .3-2.1-.2-3.3-1.3 0-2.9.8-4 1.6a15 15 0 0 0-6.6 0C7.6 2.8 6 2 4.7 2c-.5 1.2-.5 2.3-.2 3.3C3.5 6.3 3 7.5 3 9c0 5.5 3.8 6.6 6.9 7-.6.6-.9 1.3-.9 2.5" />
             </svg>
-            <svg v-else-if="link.label === 'Email'" class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <svg v-else-if="link.address" class="icon" viewBox="0 0 24 24" aria-hidden="true">
               <rect x="2" y="4.5" width="20" height="15" rx="2" />
               <path d="m3 6 9 7 9-7" />
             </svg>
@@ -116,7 +118,8 @@ h1 {
 
 .contact-links {
   margin-top: 30px;
-  gap: 26px;
+  flex-wrap: wrap;
+  gap: 4px 26px;
   font: 500 16px/1.5 "Segoe UI", system-ui, sans-serif;
 }
 
@@ -241,6 +244,12 @@ h1 {
 
   .contact-links {
     margin-top: 16px;
+    column-gap: clamp(12px, 5vw, 26px);
+    font-size: 15px;
+  }
+
+  .contact-links a {
+    gap: 7px;
   }
 
   .home :deep(h2), .home :deep(h2:lang(zh)) {

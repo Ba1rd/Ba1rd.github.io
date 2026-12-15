@@ -33,8 +33,8 @@ const en: Record<string, string> = {
 const zh: Record<string, string> = {
   'Artificial Intelligence': '人工智能',
   'Agent': '智能体',
-  'Skill Self Evolution': '技能自进化',
-  'Email': '邮箱',
+  'Skill Self Evolution': 'Skill 自进化',
+  '163 Mail': '163 邮箱',
 }
 
 export function profileLabel(source: string, english: boolean) {

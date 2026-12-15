@@ -1,10 +1,14 @@
+const email = 'oceanjiao_baird@163.com'
+const gmail = 'oceansidebaird@gmail.com'
+
 export const profile = {
   name: '焦海洋',
   englishName: 'Haiyang Jiao',
   title: 'Software Engineering',
   university: '中央民族大学',
   location: 'Beijing, China',
-  email: 'oceanjiao_baird@163.com',
+  email,
+  gmail,
   avatar: '/images/avatar.jpg',
 
   bio: [
@@ -46,6 +50,7 @@ export const profile = {
 
   links: [
     { label: 'GitHub', url: 'https://github.com/Ba1rd' },
-    { label: 'Email', url: 'mailto:oceanjiao_baird@163.com' },
+    { label: '163 Mail', url: `mailto:${email}`, address: email },
+    { label: 'Gmail', url: `mailto:${gmail}`, address: gmail },
   ],
 }
