@@ -90,7 +90,7 @@ const english = useEnglishHome()
   content: "";
   width: 34px;
   height: 2px;
-  background: currentColor;
+  background: var(--accent);
 }
 
 h1 {
@@ -188,7 +188,8 @@ h1 {
 }
 
 .timeline li:first-child::before {
-  background: var(--link);
+  border-color: var(--accent);
+  background: var(--accent);
 }
 
 .timeline strong {

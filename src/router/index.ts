@@ -38,7 +38,7 @@ const router = createRouter({
       }
     }
 
-    return { top: 0 }
+    return { top: 0, left: 0 }
   },
 })
 

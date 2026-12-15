@@ -2,8 +2,8 @@
   <header class="navbar">
     <div class="container navbar-inner">
       <RouterLink to="/" class="brand" :aria-label="name">
-        <img src="/favicon.svg?v=4" width="38" height="38" alt="" />
-        <span>{{ name }}</span>
+        <span v-if="english" class="full-name">{{ name }}</span>
+        <span :class="{ 'compact-name': english }" lang="zh-CN">{{ profile.name }}</span>
       </RouterLink>
 
       <nav class="nav-links" :aria-label="english ? 'Main navigation' : '主导航'">
@@ -16,15 +16,6 @@
       </nav>
 
       <div class="preferences">
-        <button
-          v-if="$route.name === 'home'"
-          class="language-toggle"
-          type="button"
-          :lang="english ? 'zh-CN' : 'en'"
-          :aria-label="english ? '切换至中文' : 'Switch to English'"
-          :title="english ? '切换至中文' : 'Switch to English'"
-          @click="toggleHomeLanguage"
-        >{{ english ? '中文' : 'EN' }}</button>
         <button class="theme-toggle" type="button" :aria-label="themeLabel" :title="themeLabel" @click="toggleTheme">
           <svg viewBox="0 0 24 24" class="icon" aria-hidden="true">
             <g v-if="isDark">
@@ -34,6 +25,15 @@
             <path v-else d="M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z" />
           </svg>
         </button>
+        <button
+          class="language-toggle"
+          type="button"
+          :disabled="!onHome"
+          :lang="!onHome || english ? 'zh-CN' : 'en'"
+          :aria-label="languageLabel"
+          :title="languageLabel"
+          @click="toggleHomeLanguage"
+        >{{ english ? '中文' : 'EN' }}</button>
       </div>
     </div>
   </header>
@@ -41,11 +41,18 @@
 
 <script setup lang="ts">
 import { computed, ref } from 'vue'
+import { useRoute } from 'vue-router'
 import { profile } from '../data/profile'
 import { toggleHomeLanguage, useEnglishHome } from '../homeLanguage'
 
+const route = useRoute()
+const onHome = computed(() => route.name === 'home')
 const english = useEnglishHome()
 const name = computed(() => english.value ? profile.englishName : profile.name)
+const languageLabel = computed(() => {
+  if (!onHome.value) return '仅首页支持切换语言'
+  return english.value ? '切换至中文' : 'Switch to English'
+})
 const isDark = ref(document.documentElement.dataset.theme === 'dark')
 const themeLabel = computed(() => {
   if (english.value) return isDark.value ? 'Switch to light mode' : 'Switch to dark mode'

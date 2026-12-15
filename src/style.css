@@ -1,13 +1,14 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap');
 
 :root {
-  --paper: #fafafd;
-  --heading: #202441;
-  --text: #363b59;
-  --muted: #606681;
-  --link: #5146a6;
-  --line: #dfe0ed;
-  --soft: #eeecfa;
+  --paper: #f9fafb;
+  --heading: #172e45;
+  --text: #304457;
+  --muted: #556879;
+  --link: #225b89;
+  --accent: #b46c21;
+  --line: #dbe2e9;
+  --soft: #e7eff6;
   --serif: Georgia, "Noto Serif SC", "Songti SC", "Source Han Serif SC", SimSun, serif;
   --max-width: 1140px;
   --gutter: 24px;
@@ -22,13 +23,14 @@
 
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --paper: #141727;
-  --heading: #f4f3ff;
-  --text: #d9dcef;
-  --muted: #b0b4cf;
-  --link: #b9b2ff;
-  --line: #32364f;
-  --soft: #292945;
+  --paper: #111c28;
+  --heading: #f0f5fa;
+  --text: #d4e0eb;
+  --muted: #a7b9c9;
+  --link: #9ac9ef;
+  --accent: #f0b362;
+  --line: #304255;
+  --soft: #203447;
 }
 
 *, *::before, *::after {
@@ -113,6 +115,7 @@ button {
 .navbar {
   position: sticky;
   top: 0;
+  left: 0;
   z-index: 1;
   border-bottom: 1px solid var(--line);
   background: var(--paper);
@@ -130,12 +133,16 @@ button {
 
 .brand {
   margin-right: auto;
-  gap: 12px;
+  white-space: nowrap;
   font-family: var(--serif);
   color: var(--heading);
   font-size: 21px;
   font-weight: 700;
   letter-spacing: .06em;
+}
+
+.compact-name {
+  display: none;
 }
 
 .nav-links {
@@ -148,7 +155,12 @@ button {
   position: relative;
   height: 100%;
   justify-content: center;
-  min-width: 40px;
+  width: 3em;
+  white-space: nowrap;
+}
+
+.nav-link:last-child {
+  width: 4.25em;
 }
 
 .nav-link:hover, .nav-link.router-link-active {
@@ -164,7 +176,7 @@ button {
   position: absolute;
   inset: auto 0 -1px;
   height: 3px;
-  background: var(--link);
+  background: var(--accent);
   transform: scaleX(0);
   transition: transform 160ms ease;
 }
@@ -177,6 +189,7 @@ button {
   display: flex;
   align-items: center;
   gap: 6px;
+  margin-right: -10px;
 }
 
 .preferences::before {
@@ -201,11 +214,15 @@ button {
 }
 
 .theme-toggle {
-  margin-right: -10px;
   font-size: 17px;
 }
 
-.preferences button:hover {
+.language-toggle:disabled {
+  color: var(--muted);
+  cursor: default;
+}
+
+.preferences button:enabled:hover {
   background: var(--soft);
   color: var(--link);
 }
@@ -254,12 +271,6 @@ button {
 @media (max-width: 660px) {
   .brand {
     font-size: 17px;
-    gap: 8px;
-  }
-
-  .brand img {
-    width: 31px;
-    height: 31px;
   }
 
   .navbar-inner {
@@ -295,14 +306,12 @@ button {
 }
 
 @media (max-width: 420px) {
-  .brand:lang(en) span {
+  .full-name {
     display: none;
   }
-}
 
-@media (max-width: 360px) {
-  .brand span {
-    display: none;
+  .compact-name {
+    display: inline;
   }
 }
 
@@ -312,8 +321,8 @@ button {
   }
 }
 
-/* Keep the original article width and mobile header metrics on both writing routes. */
-.site-shell:has(.page, .article-page) {
+/* Keep the original reading area independent of the shared navigation bar. */
+.site-main:has(.page, .article-page) {
   min-width: 320px;
 }
 
@@ -595,8 +604,8 @@ button {
 }
 
 @media (max-width: 760px) {
-  .site-shell:has(.page, .article-page) {
-    --nav-height: 81.75px;
+  .site-main:has(.page, .article-page) {
+    padding-top: calc(81.75px - var(--nav-height));
   }
 
   .page {
@@ -632,8 +641,8 @@ button {
     --gutter: 12px;
   }
 
-  .site-shell:has(.page, .article-page) {
-    --nav-height: 80px;
+  .site-main:has(.page, .article-page) {
+    padding-top: calc(80px - var(--nav-height));
   }
 
   .article-header h1 {
