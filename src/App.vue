@@ -1,7 +1,8 @@
 <template>
   <div class="site-shell">
+    <a class="skip-link" href="#main">跳至正文</a>
     <Navbar />
-    <main class="site-main">
+    <main id="main" class="site-main" tabindex="-1">
       <RouterView />
     </main>
     <Footer />

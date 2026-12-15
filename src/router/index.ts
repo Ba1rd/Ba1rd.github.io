@@ -28,11 +28,13 @@ const router = createRouter({
       component: NotFoundView,
     },
   ],
-  scrollBehavior(to) {
+  scrollBehavior(to, _from, savedPosition) {
+    if (savedPosition) return savedPosition
+
     if (to.hash) {
       return {
         el: to.hash,
-        behavior: 'smooth',
+        behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
       }
     }
 

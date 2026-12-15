@@ -1,18 +1,20 @@
 <template>
   <footer class="footer">
     <div class="container footer-inner">
-      <div class="footer-meta">
-        <span>Framework v{{ frameworkVersion }}</span>
-        <RouterLink
-          v-if="latestArticle"
-          :to="`/articles/${latestArticle.slug}`"
-          class="latest-article"
-        >
-          {{ latestArticle.title }}
-        </RouterLink>
-      </div>
+      <span>© 2026 {{ profile.name }}</span>
 
-      <div class="copyright">© 2026 {{ profile.name }}</div>
+      <RouterLink
+        v-if="latestArticle && $route.name !== 'home'"
+        :to="`/articles/${latestArticle.slug}`"
+        class="latest-article"
+      >
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 6q-5-3-10-1v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14" />
+        </svg>
+        <span>最新文章</span>
+        {{ latestArticle.title }}
+      </RouterLink>
+      <span>Framework v{{ frameworkVersion }}</span>
     </div>
   </footer>
 </template>
@@ -21,6 +23,6 @@
 import { profile } from '../data/profile'
 import { articles } from '../data/articles'
 
-const frameworkVersion = '1.2'
+const frameworkVersion = '1.3'
 const latestArticle = articles[0]
 </script>
