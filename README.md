@@ -34,6 +34,30 @@ git config --local core.hooksPath .githooks
 
 文章位于 `src/content/articles/`，按发表时间从早到晚使用三位数编号前缀，例如 `001-济南游记.md`。编号仅用于整理文件，不展示在页面上；页面仍按发表时间倒序排列。文章地址优先使用 front matter 中的 `slug`，未设置时使用去掉编号前缀的文件名。
 
+## 1.4 · 导航、联系入口与协作署名
+
+- 顶栏采用姓名文字，日间和夜间都使用墨蓝、雾灰与琥珀色。夜间模式在左，语言按钮在右。文章页的语言按钮保留原位并停用，文章仍按原文显示。
+- 首页提供独立的 163 邮箱和 Gmail 链接，地址维护在 `src/data/profile.ts`。研究兴趣在中文模式显示「Skill 自进化」，在英文模式显示「Skill Self Evolution」。
+- `c34e866` 添加 Codex 联合署名规则与提交钩子；`676b402` 调整导航与主题；`5e1cc27` 更新邮箱与研究兴趣。
+
+### 回退 1.4
+
+`site-v1.3` 为更新前的 `28ae736`，`site-v1.4` 为本次发布。以下步骤只撤销本次网站和版本说明改动，保留联合署名规则。先确认 `git status --short` 中没有其他已暂存或已跟踪文件的改动。
+
+```sh
+git fetch origin --tags
+git switch main
+git pull --ff-only
+git status --short
+git revert --no-commit c34e866..site-v1.4
+git diff --cached --stat
+npm run build
+git commit -m "revert: restore site-v1.3 layout and contact links"
+git push origin main
+```
+
+若需同时撤销署名规则，将上述回退范围替换为 `site-v1.3..site-v1.4`，并按「AI 协作开发」中的说明恢复默认钩子路径。
+
 ## 1.3 · 靛蓝主题与双语首页
 
 - 首页 `/`：桌面双栏、窄屏单栏。用右上角 `EN` / `中文` 切换语言。原始资料仍在 `src/data/profile.ts`，翻译映射在 `src/homeLanguage.ts`，新增条目缺少译文时显示原文。
