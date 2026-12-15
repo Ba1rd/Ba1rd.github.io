@@ -18,6 +18,18 @@ https://ba1rd.github.io
 
 推送到 `main` 将触发 [GitHub Pages 部署](.github/workflows/deploy.yml)。本地构建会读取文章目录中所有 Markdown，包括未提交的草稿；线上构建只读取 GitHub 上已提交的文件。只改前端时，请按路径暂存文件，提交前用 `git diff --cached --name-only` 核对清单。
 
+## AI 协作开发
+
+Ba1rd 维护本站，OpenAI Codex 参与前端开发、排版调整和浏览器验证。Codex 参与的提交保留原作者，在提交说明末尾添加 `Co-authored-by: Codex <noreply@openai.com>`。协作规则见 [AGENTS.md](AGENTS.md)。
+
+[提交钩子](.githooks/commit-msg) 在检测到 `CODEX_THREAD_ID` 或 `CODEX_SESSION_ID` 时自动补上署名，已有署名不会重复添加。普通终端里的独立人工提交不自动署名。每次新克隆仓库后，在项目根目录执行以下命令启用，仅影响当前仓库：
+
+```sh
+git config --local core.hooksPath .githooks
+```
+
+可以用 `git log -1 --format=%B` 检查最近的提交；若要恢复默认钩子路径，运行 `git config --local --unset core.hooksPath`。
+
 ## 文章文件命名
 
 文章位于 `src/content/articles/`，按发表时间从早到晚使用三位数编号前缀，例如 `001-济南游记.md`。编号仅用于整理文件，不展示在页面上；页面仍按发表时间倒序排列。文章地址优先使用 front matter 中的 `slug`，未设置时使用去掉编号前缀的文件名。

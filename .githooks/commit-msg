@@ -1,0 +1,10 @@
+#!/bin/sh
+set -eu
+
+# Only attribute commits made in a Codex session.
+if [ -z "${CODEX_THREAD_ID:-}${CODEX_SESSION_ID:-}" ]; then
+  exit 0
+fi
+
+git interpret-trailers --in-place --if-exists addIfDifferent \
+  --trailer 'Co-authored-by: Codex <noreply@openai.com>' "$1"
