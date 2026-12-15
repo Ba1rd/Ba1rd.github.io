@@ -312,7 +312,11 @@ button {
   }
 }
 
-/* Keep the article list and detail typography independent of the homepage. */
+/* Keep the original article width and mobile header metrics on both writing routes. */
+.site-shell:has(.page, .article-page) {
+  min-width: 320px;
+}
+
 .page, .article-page {
   font-family: Inter, "Noto Sans SC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   font-synthesis: none;
@@ -591,6 +595,10 @@ button {
 }
 
 @media (max-width: 760px) {
+  .site-shell:has(.page, .article-page) {
+    --nav-height: 81.75px;
+  }
+
   .page {
     padding-top: 34px;
     padding-bottom: 48px;
@@ -622,6 +630,10 @@ button {
 @media (max-width: 420px) {
   :root {
     --gutter: 12px;
+  }
+
+  .site-shell:has(.page, .article-page) {
+    --nav-height: 80px;
   }
 
   .article-header h1 {
