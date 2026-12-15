@@ -7,7 +7,7 @@
           to="/articles"
           class="nav-link"
           :class="{ 'router-link-active': $route.name === 'article' }"
-        >{{ english ? 'Articles' : '我的文章' }}</RouterLink>
+        >{{ english ? 'Articles (Chinese)' : '我的文章' }}</RouterLink>
       </nav>
 
       <div class="preferences">

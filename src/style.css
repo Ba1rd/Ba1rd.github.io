@@ -133,7 +133,7 @@ button {
 
 .nav-links {
   display: grid;
-  grid-template-columns: 3em 4.25em;
+  grid-template-columns: 3em max-content;
   justify-items: start;
   gap: clamp(16px, 2vw, 28px);
   align-self: stretch;
