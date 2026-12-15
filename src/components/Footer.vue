@@ -25,6 +25,6 @@ import { articles } from '../data/articles'
 import { useEnglishHome } from '../homeLanguage'
 
 const english = useEnglishHome()
-const frameworkVersion = '1.6'
+const frameworkVersion = '2.3'
 const latestArticle = articles[0]
 </script>
