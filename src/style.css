@@ -173,17 +173,39 @@ button {
   transform: scaleX(1);
 }
 
-.theme-toggle {
+.preferences {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.preferences::before {
+  content: "";
+  height: 18px;
+  width: 1px;
+  margin-right: 12px;
+  background: var(--line);
+}
+
+.preferences button {
   display: grid;
   place-items: center;
   width: 42px;
   height: 42px;
-  margin-right: -10px;
-  font-size: 17px;
   border-radius: 50%;
 }
 
-.theme-toggle:hover {
+.language-toggle {
+  font: 600 14px/1 "Segoe UI", system-ui, sans-serif;
+  white-space: nowrap;
+}
+
+.theme-toggle {
+  margin-right: -10px;
+  font-size: 17px;
+}
+
+.preferences button:hover {
   background: var(--soft);
   color: var(--link);
 }
@@ -244,6 +266,19 @@ button {
     gap: clamp(10px, 3.6vw, 20px);
   }
 
+  .preferences {
+    gap: 0;
+  }
+
+  .preferences::before {
+    display: none;
+  }
+
+  .brand:lang(en) {
+    font-size: 16px;
+    letter-spacing: 0;
+  }
+
   .nav-links {
     font-size: 14px;
   }
@@ -256,6 +291,18 @@ button {
   .latest-article {
     order: -1;
     width: 100%;
+  }
+}
+
+@media (max-width: 420px) {
+  .brand:lang(en) span {
+    display: none;
+  }
+}
+
+@media (max-width: 360px) {
+  .brand span {
+    display: none;
   }
 }
 

@@ -1,12 +1,10 @@
 <template>
   <div class="container home">
     <div class="overview">
-      <section id="about" class="intro" aria-label="About Me">
-        <p class="intro-label" lang="en">About Me</p>
-        <h1>{{ profile.bio[0] }}</h1>
-        <p v-for="line in profile.bio.slice(1)" :key="line" class="intro-line" lang="en">
-          {{ line }}
-        </p>
+      <section id="about" class="intro" aria-labelledby="intro-label">
+        <p id="intro-label" class="intro-label">{{ english ? 'About Me' : '关于我' }}</p>
+        <h1>{{ english ? profile.bio[1] : profile.bio[0] }}</h1>
+        <p class="intro-line" lang="en">{{ english ? profile.englishName : profile.bio[1] }}</p>
         <div class="contact-links">
           <a
             v-for="link in profile.links"
@@ -22,27 +20,29 @@
               <rect x="2" y="4.5" width="20" height="15" rx="2" />
               <path d="m3 6 9 7 9-7" />
             </svg>
-            {{ link.label }}
+            {{ profileLabel(link.label, english) }}
           </a>
         </div>
       </section>
 
       <div class="details">
-        <SectionBlock id="education" title="Education">
+        <SectionBlock id="education" :title="english ? 'Education' : '教育经历'">
           <ul class="timeline">
             <li v-for="item in profile.education" :key="`${item.school}-${item.period}`">
               <div>
-                <strong>{{ item.school }}</strong>
-                <span>{{ item.department }}</span>
+                <strong>{{ profileLabel(item.school, english) }}</strong>
+                <span>{{ profileLabel(item.department, english) }}</span>
               </div>
-              <span class="period">{{ item.period }}</span>
+              <span class="period">{{ english ? item.period : item.period.replace('Present', '至今') }}</span>
             </li>
           </ul>
         </SectionBlock>
 
-        <SectionBlock id="research" title="Research Interests">
+        <SectionBlock id="research" :title="english ? 'Research Interests' : '研究兴趣'">
           <ul class="interests">
-            <li v-for="interest in profile.interests" :key="interest">{{ interest }}</li>
+            <li v-for="interest in profile.interests" :key="interest">
+              {{ profileLabel(interest, english) }}
+            </li>
           </ul>
         </SectionBlock>
       </div>
@@ -52,7 +52,10 @@
 
 <script setup lang="ts">
 import { profile } from '../data/profile'
+import { profileLabel, useEnglishHome } from '../homeLanguage'
 import SectionBlock from '../components/SectionBlock.vue'
+
+const english = useEnglishHome()
 </script>
 
 <style scoped>
@@ -137,6 +140,11 @@ h1 {
   margin: 0;
   color: var(--heading);
   font: 500 29px/1.3 var(--serif);
+}
+
+.home :deep(h2:lang(zh)) {
+  font-weight: 600;
+  font-size: 26px;
 }
 
 .timeline, .interests {
@@ -234,8 +242,8 @@ h1 {
     margin-top: 16px;
   }
 
-  .home :deep(h2) {
-    font-size: 25px;
+  .home :deep(h2), .home :deep(h2:lang(zh)) {
+    font-size: 23px;
   }
 
   .timeline, .interests {
@@ -245,6 +253,13 @@ h1 {
 
 @media (max-width: 380px) {
   .timeline li {
+    flex-direction: column;
+    gap: 0;
+  }
+}
+
+@media (max-width: 570px), (min-width: 881px) and (max-width: 1030px) {
+  .timeline:lang(en) li {
     flex-direction: column;
     gap: 0;
   }
