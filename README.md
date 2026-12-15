@@ -34,6 +34,27 @@ git config --local core.hooksPath .githooks
 
 文章位于 `src/content/articles/`，按发表时间从早到晚使用三位数编号前缀，例如 `001-济南游记.md`。编号仅用于整理文件，不展示在页面上；页面仍按发表时间倒序排列。文章地址优先使用 front matter 中的 `slug`，未设置时使用去掉编号前缀的文件名。
 
+## 1.5 · 首页留白、导航与标签页图标
+
+- `db0f0dd`：中文首页保留「我是焦海洋。」，英文首页保留「Haiyang Jiao」，标题和联系方式之间留白。顶栏移除姓名，左侧为首页和我的文章，右侧为明暗模式和语言切换。文章页保留语言按钮的位置，仅首页可切换语言。
+- `0bfeb4d`：标签页改用无文字的书本图标。矢量图标和多尺寸备用图标分别为 `public/favicon.svg`、`public/favicon.ico`。更换时同步更新两份文件和 `index.html` 中的版本参数。
+
+### 回退 1.5
+
+`site-v1.4` 指向更新前的 `3484129`。在 `main` 上确认没有其他暂存或已跟踪文件的改动后，按以下步骤撤销 1.5，保留提交历史：
+
+```sh
+git fetch origin --tags
+git switch main
+git pull --ff-only
+git status --short
+git revert --no-commit site-v1.4..site-v1.5
+git diff --cached --name-only
+npm run build
+git commit -m "revert: restore the site-v1.4 homepage, navigation and favicon"
+git push origin main
+```
+
 ## 1.4 · 导航、联系入口与协作署名
 
 - 顶栏采用姓名文字，日间和夜间都使用墨蓝、雾灰与琥珀色。夜间模式在左，语言按钮在右。文章页的语言按钮保留原位并停用，文章仍按原文显示。
