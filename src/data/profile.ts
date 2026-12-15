@@ -11,11 +11,6 @@ export const profile = {
   gmail,
   avatar: '/images/avatar.jpg',
 
-  bio: [
-    '我是焦海洋。',
-    'I am Baird.',
-  ],
-
   interests: [
     'Artificial Intelligence',
     'Agent',

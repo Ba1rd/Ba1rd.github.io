@@ -3,8 +3,7 @@
     <div class="overview">
       <section id="about" class="intro" aria-labelledby="intro-label">
         <p id="intro-label" class="intro-label">{{ english ? 'About Me' : '关于我' }}</p>
-        <h1>{{ english ? profile.bio[1] : profile.bio[0] }}</h1>
-        <p class="intro-line" lang="en">{{ english ? profile.englishName : profile.bio[1] }}</p>
+        <h1>{{ english ? profile.englishName : `我是${profile.name}。` }}</h1>
         <div class="contact-links">
           <a
             v-for="link in profile.links"
@@ -103,21 +102,13 @@ h1 {
   color: var(--heading);
 }
 
-.intro-line {
-  margin: 6px 0 0;
-  font-size: clamp(34px, 3.6vw, 48px);
-  line-height: 1.3;
-  color: var(--link);
-  font-style: italic;
-}
-
 .contact-links, .contact-links a {
   display: flex;
   align-items: center;
 }
 
 .contact-links {
-  margin-top: 30px;
+  margin-top: clamp(44px, 6vw, 84px);
   flex-wrap: wrap;
   gap: 4px 26px;
   font: 500 16px/1.5 "Segoe UI", system-ui, sans-serif;
@@ -243,7 +234,6 @@ h1 {
   }
 
   .contact-links {
-    margin-top: 16px;
     column-gap: clamp(12px, 5vw, 26px);
     font-size: 15px;
   }

@@ -1,11 +1,6 @@
 <template>
   <header class="navbar">
     <div class="container navbar-inner">
-      <RouterLink to="/" class="brand" :aria-label="name">
-        <span v-if="english" class="full-name">{{ name }}</span>
-        <span :class="{ 'compact-name': english }" lang="zh-CN">{{ profile.name }}</span>
-      </RouterLink>
-
       <nav class="nav-links" :aria-label="english ? 'Main navigation' : '主导航'">
         <RouterLink to="/" class="nav-link">{{ english ? 'Home' : '首页' }}</RouterLink>
         <RouterLink
@@ -42,13 +37,11 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 import { useRoute } from 'vue-router'
-import { profile } from '../data/profile'
 import { toggleHomeLanguage, useEnglishHome } from '../homeLanguage'
 
 const route = useRoute()
 const onHome = computed(() => route.name === 'home')
 const english = useEnglishHome()
-const name = computed(() => english.value ? profile.englishName : profile.name)
 const languageLabel = computed(() => {
   if (!onHome.value) return '仅首页支持切换语言'
   return english.value ? '切换至中文' : 'Switch to English'

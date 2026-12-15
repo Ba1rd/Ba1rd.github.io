@@ -121,46 +121,28 @@ button {
   background: var(--paper);
 }
 
-.navbar-inner, .brand, .nav-links, .nav-link {
+.navbar-inner, .nav-link {
   display: flex;
   align-items: center;
 }
 
 .navbar-inner {
   min-height: var(--nav-height);
-  gap: clamp(16px, 3vw, 36px);
-}
-
-.brand {
-  margin-right: auto;
-  white-space: nowrap;
-  font-family: var(--serif);
-  color: var(--heading);
-  font-size: 21px;
-  font-weight: 700;
-  letter-spacing: .06em;
-}
-
-.compact-name {
-  display: none;
+  justify-content: space-between;
 }
 
 .nav-links {
-  gap: inherit;
+  display: grid;
+  grid-template-columns: 3em 4.25em;
+  justify-items: start;
+  gap: clamp(16px, 2vw, 28px);
   align-self: stretch;
   font-size: 15px;
 }
 
 .nav-link {
   position: relative;
-  height: 100%;
-  justify-content: center;
-  width: 3em;
   white-space: nowrap;
-}
-
-.nav-link:last-child {
-  width: 4.25em;
 }
 
 .nav-link:hover, .nav-link.router-link-active {
@@ -189,15 +171,7 @@ button {
   display: flex;
   align-items: center;
   gap: 6px;
-  margin-right: -10px;
-}
-
-.preferences::before {
-  content: "";
-  height: 18px;
-  width: 1px;
-  margin-right: 12px;
-  background: var(--line);
+  margin-right: -8px;
 }
 
 .preferences button {
@@ -269,25 +243,8 @@ button {
 }
 
 @media (max-width: 660px) {
-  .brand {
-    font-size: 17px;
-  }
-
-  .navbar-inner {
-    gap: clamp(10px, 3.6vw, 20px);
-  }
-
   .preferences {
     gap: 0;
-  }
-
-  .preferences::before {
-    display: none;
-  }
-
-  .brand:lang(en) {
-    font-size: 16px;
-    letter-spacing: 0;
   }
 
   .nav-links {
@@ -302,16 +259,6 @@ button {
   .latest-article {
     order: -1;
     width: 100%;
-  }
-}
-
-@media (max-width: 420px) {
-  .full-name {
-    display: none;
-  }
-
-  .compact-name {
-    display: inline;
   }
 }
 
