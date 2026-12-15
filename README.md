@@ -12,9 +12,42 @@
 
 https://ba1rd.github.io
 
+## 本地预览与发布
+
+使用 Node.js 22（与 GitHub Actions 一致），首次运行 `npm ci`，再运行 `npm run dev`。`npm run build` 会先做类型检查，再生成 `dist/`；用 `npm run preview` 查看构建结果。
+
+推送到 `main` 将触发 [GitHub Pages 部署](.github/workflows/deploy.yml)。本地构建会读取文章目录中所有 Markdown，包括未提交的草稿；线上构建只读取 GitHub 上已提交的文件。只改前端时，请按路径暂存文件，提交前用 `git diff --cached --name-only` 核对清单。
+
 ## 文章文件命名
 
 文章位于 `src/content/articles/`，按发表时间从早到晚使用三位数编号前缀，例如 `001-济南游记.md`。编号仅用于整理文件，不展示在页面上；页面仍按发表时间倒序排列。文章地址优先使用 front matter 中的 `slug`，未设置时使用去掉编号前缀的文件名。
+
+## 1.3 · 靛蓝主题与双语首页
+
+- 首页 `/`：桌面双栏、窄屏单栏。用右上角 `EN` / `中文` 切换语言。原始资料仍在 `src/data/profile.ts`，翻译映射在 `src/homeLanguage.ts`，新增条目缺少译文时显示原文。
+- 文章列表 `/articles` 和详情 `/articles/:slug`：保留中文、原有排版与链接。首页页脚的文章标题也使用原文。返回首页时恢复上次选择的语言。
+- 右上角月亮 / 太阳按钮控制全站夜间模式。默认中文、浅色。浏览器分别以 `home-language` 和 `theme` 保存偏好。配色集中在 `src/style.css` 的 `:root` 和 `:root[data-theme="dark"]`，首页布局在 `src/views/HomeView.vue`。
+- 支持键盘跳至正文、浏览器后退恢复阅读位置和系统“减少动态效果”偏好。
+
+### 回退本次改版
+
+`site-v1.2` 指向改版前的 `11e6b65`，`site-v1.3` 指向本次发布。用 `git diff --stat site-v1.2..site-v1.3` 查看改动范围。分步提交：`150883a` 全站主题和导航，`c2e69a0` 靛蓝配色与首页布局，`b07782d` 首页语言切换，`a067d82` 对齐旧版移动端文章布局。
+
+在已同步的 `main` 上，先确认没有其他已暂存或未提交的已跟踪文件改动，再按以下步骤创建反向提交。范围止于 `site-v1.3`，不会将后续发布的文章纳入回退。
+
+```sh
+git fetch origin --tags
+git switch main
+git pull --ff-only
+git status --short
+git revert --no-commit site-v1.2..site-v1.3
+git diff --cached --stat
+npm run build
+git commit -m "revert: restore the site-v1.2 frontend"
+git push origin main
+```
+
+若遇到冲突，可用 `git revert --abort` 取消正在进行的回退。以上流程保留提交历史，无需强制推送。
 
 ## 1.2
 
