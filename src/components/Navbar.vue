@@ -2,7 +2,7 @@
   <header class="navbar">
     <div class="container navbar-inner">
       <RouterLink to="/" class="brand">
-        <img src="/favicon.svg?v=3" width="38" height="38" alt="" />
+        <img src="/favicon.svg?v=4" width="38" height="38" alt="" />
         {{ profile.name }}
       </RouterLink>
 

@@ -4,7 +4,7 @@
       <span>© 2026 {{ profile.name }}</span>
 
       <RouterLink
-        v-if="latestArticle && $route.name !== 'home'"
+        v-if="latestArticle"
         :to="`/articles/${latestArticle.slug}`"
         class="latest-article"
       >

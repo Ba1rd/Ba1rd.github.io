@@ -1,7 +1,6 @@
 <template>
   <section :id="id" class="content-section">
-    <h2 class="section-title">{{ title }}</h2>
-    <div class="section-rule"></div>
+    <h2 lang="en">{{ title }}</h2>
     <slot />
   </section>
 </template>
