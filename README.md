@@ -34,95 +34,63 @@ git config --local core.hooksPath .githooks
 
 文章位于 `src/content/articles/`，按发表时间从早到晚使用三位数编号前缀，例如 `001-济南游记.md`。编号仅用于整理文件，不展示在页面上；页面仍按发表时间倒序排列。文章地址优先使用 front matter 中的 `slug`，未设置时使用去掉编号前缀的文件名。
 
-## 1.6 · 英文名、版权署名与文章语言提示
+## 网站版本与回退
 
-- `02e75ea`：英文首页标题、英文标签页标题和全站版权署名统一使用 `src/data/profile.ts` 中的 `englishName`（Baird）。中文首页仍显示「我是焦海洋。」。
-- `9efb456`：英文首页的文章入口改为「Articles (Chinese)」，提示文章以中文撰写。中文导航仍为「我的文章」。
+网站采用「主版本.次版本」。整体界面大改时主版本加一、次版本归零；同一代界面的小更新只递增次版本。例如，2.3 之后的小更新为 2.4，下一次整体改版为 3.0。一次发布中的分步提交共用一个版本号。
 
-### 回退 1.6
+| 版本 | Git 标签 | 原标签 | 发布内容 |
+| --- | --- | --- | --- |
+| 2.3 | `site-v2.3` | `site-v1.6` | 英文名、版权署名、文章语言提示及版本号校正 |
+| 2.2 | `site-v2.2` | `site-v1.5` | 首页留白、导航对齐及书本图标 |
+| 2.1 | `site-v2.1` | `site-v1.4` | 导航、配色、联系方式及协作署名 |
+| 2.0 | `site-v2.0` | `site-v1.3` | 整体改版，加入双语首页和夜间模式 |
 
-在已同步的 `main` 上确认没有其他暂存或已跟踪文件的改动后，执行以下命令恢复到 `site-v1.5`（`bf4b71c`）。如果只需撤销导航文字和宽度调整，单独运行 `git revert 9efb456` 即可保留姓名修正。
+旧标签保留原始发布记录。2.0 至 2.2 的新旧标签指向相同提交，检出历史快照时页脚仍显示当时的旧编号。2.3 包含页脚和版本说明的校正，这次校正不另计一次小更新。
 
-```sh
-git fetch origin --tags
-git revert --no-commit site-v1.5..site-v1.6
-git diff --cached --name-only
-npm run build
-git commit -m "revert: restore site-v1.5 name, copyright and navigation"
-git push origin main
-```
+### 回退示例：从 2.3 恢复至 2.2
 
-## 1.5 · 首页留白、导航与标签页图标
-
-- `db0f0dd`：中英文首页在标题和联系方式之间留白。顶栏移除姓名，左侧为首页和我的文章，右侧为明暗模式和语言切换。文章页保留语言按钮的位置，仅首页可切换语言。
-- `0bfeb4d`：标签页改用无文字的书本图标。矢量图标和多尺寸备用图标分别为 `public/favicon.svg`、`public/favicon.ico`。更换时同步更新两份文件和 `index.html` 中的版本参数。
-
-### 回退 1.5
-
-`site-v1.4` 指向更新前的 `3484129`。在 `main` 上确认没有其他暂存或已跟踪文件的改动后，按以下步骤撤销 1.5，保留提交历史：
+在 `main` 上确认没有其他暂存或已跟踪文件的改动。以下命令会还原 2.2 的原始快照，包括当时的版本说明和页脚编号。若只需撤销英文导航文字和宽度调整，可改为单独执行 `git revert 9efb456`，保留姓名修正。
 
 ```sh
 git fetch origin --tags
 git switch main
 git pull --ff-only
 git status --short
-git revert --no-commit site-v1.4..site-v1.5
+git revert --no-commit site-v2.2..site-v2.3
 git diff --cached --name-only
 npm run build
-git commit -m "revert: restore the site-v1.4 homepage, navigation and favicon"
+git commit -m "revert: restore site-v2.2"
 git push origin main
 ```
 
-## 1.4 · 导航、联系入口与协作署名
+回退其他版本时，按「目标标签..当前标签」替换范围，先用 `git diff --stat 目标标签..当前标签` 核对改动。若遇到冲突，可用 `git revert --abort` 取消正在进行的回退。
+
+## 2.3 · 英文名、版权署名与文章语言提示
+
+- `02e75ea`：英文首页标题、英文标签页标题和全站版权署名统一使用 `src/data/profile.ts` 中的 `englishName`（Baird）。中文首页仍显示「我是焦海洋。」。
+- `9efb456`：英文首页的文章入口改为「Articles (Chinese)」，提示文章以中文撰写。中文导航仍为「我的文章」。
+
+## 2.2 · 首页留白、导航与标签页图标
+
+- `db0f0dd`：中英文首页在标题和联系方式之间留白。顶栏移除姓名，左侧为首页和我的文章，右侧为明暗模式和语言切换。文章页保留语言按钮的位置，仅首页可切换语言。
+- `0bfeb4d`：标签页改用无文字的书本图标。矢量图标和多尺寸备用图标分别为 `public/favicon.svg`、`public/favicon.ico`。更换时同步更新两份文件和 `index.html` 中的版本参数。
+
+## 2.1 · 导航、联系入口与协作署名
 
 - 顶栏采用姓名文字，日间和夜间都使用墨蓝、雾灰与琥珀色。夜间模式在左，语言按钮在右。文章页的语言按钮保留原位并停用，文章仍按原文显示。
 - 首页提供独立的 163 邮箱和 Gmail 链接，地址维护在 `src/data/profile.ts`。研究兴趣在中文模式显示「Skill 自进化」，在英文模式显示「Skill Self Evolution」。
 - `c34e866` 添加 Codex 联合署名规则与提交钩子；`676b402` 调整导航与主题；`5e1cc27` 更新邮箱与研究兴趣。
 
-### 回退 1.4
+从 2.1 回退到 2.0 时，使用 `c34e866..site-v2.1` 可保留联合署名规则。若使用完整范围 `site-v2.0..site-v2.1`，请按「AI 协作开发」中的说明恢复默认钩子路径。
 
-`site-v1.3` 为更新前的 `28ae736`，`site-v1.4` 为本次发布。以下步骤只撤销本次网站和版本说明改动，保留联合署名规则。先确认 `git status --short` 中没有其他已暂存或已跟踪文件的改动。
-
-```sh
-git fetch origin --tags
-git switch main
-git pull --ff-only
-git status --short
-git revert --no-commit c34e866..site-v1.4
-git diff --cached --stat
-npm run build
-git commit -m "revert: restore site-v1.3 layout and contact links"
-git push origin main
-```
-
-若需同时撤销署名规则，将上述回退范围替换为 `site-v1.3..site-v1.4`，并按「AI 协作开发」中的说明恢复默认钩子路径。
-
-## 1.3 · 靛蓝主题与双语首页
+## 2.0 · 整体改版、靛蓝主题与双语首页
 
 - 首页 `/`：桌面双栏、窄屏单栏。用右上角 `EN` / `中文` 切换语言。原始资料仍在 `src/data/profile.ts`，翻译映射在 `src/homeLanguage.ts`，新增条目缺少译文时显示原文。
 - 文章列表 `/articles` 和详情 `/articles/:slug`：保留中文、原有排版与链接。首页页脚的文章标题也使用原文。返回首页时恢复上次选择的语言。
 - 右上角月亮 / 太阳按钮控制全站夜间模式。默认中文、浅色。浏览器分别以 `home-language` 和 `theme` 保存偏好。配色集中在 `src/style.css` 的 `:root` 和 `:root[data-theme="dark"]`，首页布局在 `src/views/HomeView.vue`。
 - 支持键盘跳至正文、浏览器后退恢复阅读位置和系统“减少动态效果”偏好。
 
-### 回退本次改版
-
-`site-v1.2` 指向改版前的 `11e6b65`，`site-v1.3` 指向本次发布。用 `git diff --stat site-v1.2..site-v1.3` 查看改动范围。分步提交：`150883a` 全站主题和导航，`c2e69a0` 靛蓝配色与首页布局，`b07782d` 首页语言切换，`a067d82` 对齐旧版移动端文章布局。
-
-在已同步的 `main` 上，先确认没有其他已暂存或未提交的已跟踪文件改动，再按以下步骤创建反向提交。范围止于 `site-v1.3`，不会将后续发布的文章纳入回退。
-
-```sh
-git fetch origin --tags
-git switch main
-git pull --ff-only
-git status --short
-git revert --no-commit site-v1.2..site-v1.3
-git diff --cached --stat
-npm run build
-git commit -m "revert: restore the site-v1.2 frontend"
-git push origin main
-```
-
-若遇到冲突，可用 `git revert --abort` 取消正在进行的回退。以上流程保留提交历史，无需强制推送。
+`site-v1.2` 指向改版前的 `11e6b65`，`site-v2.0` 指向本次改版的 `28ae736`。分步提交：`150883a` 全站主题和导航，`c2e69a0` 靛蓝配色与首页布局，`b07782d` 首页语言切换，`a067d82` 对齐旧版移动端文章布局。
 
 ## 1.2
 
