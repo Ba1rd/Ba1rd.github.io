@@ -1,7 +1,7 @@
 <template>
   <footer class="footer">
     <div class="container footer-inner">
-      <span>© 2026 {{ english ? profile.englishName : profile.name }}</span>
+      <span>© 2026 {{ profile.englishName }}</span>
 
       <RouterLink
         v-if="latestArticle"

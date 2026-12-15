@@ -3,7 +3,7 @@ const gmail = 'oceansidebaird@gmail.com'
 
 export const profile = {
   name: '焦海洋',
-  englishName: 'Haiyang Jiao',
+  englishName: 'Baird',
   title: 'Software Engineering',
   university: '中央民族大学',
   location: 'Beijing, China',
