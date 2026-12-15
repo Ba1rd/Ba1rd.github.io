@@ -1,4 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="12" fill="#172e45"/>
-  <text x="32" y="49" text-anchor="middle" font-family="serif" font-size="44" font-weight="700" fill="#f9fafb">焦</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <rect width="32" height="32" rx="7" fill="#172e45"/>
+  <path fill="#f9fafb" d="M4 7q6-2 11 1.5V26Q10 22.5 4 24ZM28 7q-6-2-11 1.5V26q5-3.5 11-2Z"/>
+  <path fill="#e69c40" d="M20 6.9q2-.8 4-.7V16l-2-1.6-2 1.6Z"/>
 </svg>
