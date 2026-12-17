@@ -476,11 +476,34 @@ button {
   text-underline-offset: 3px;
 }
 
-.article-content :deep(img) {
-  display: block;
+.article-content img {
   max-width: 100%;
   height: auto;
-  margin: 28px auto;
+}
+
+.article-content figure {
+  max-width: 48rem;
+  margin: 1.75em auto;
+}
+
+.article-content figure img {
+  display: block;
+  margin-inline: auto;
+  width: 100%;
+  aspect-ratio: auto 4 / 3;
+}
+
+.article-content figcaption {
+  margin-top: 0.6em;
+  color: var(--muted);
+  font-size: 0.875rem;
+  line-height: 1.6;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.article-content figcaption:empty {
+  display: none;
 }
 
 .article-content :deep(pre) {

@@ -34,12 +34,25 @@ git config --local core.hooksPath .githooks
 
 文章位于 `src/content/articles/`，按发表时间从早到晚使用三位数编号前缀，例如 `001-济南游记.md`。编号仅用于整理文件，不展示在页面上；页面仍按发表时间倒序排列。文章地址优先使用 front matter 中的 `slug`，未设置时使用去掉编号前缀的文件名。
 
+## 文章配图
+
+每篇文章在 `public/images/` 下单独建一个以文章标题命名的文件夹。图片按 `标题-编号.扩展名` 命名，编号从 `01` 开始，保留原格式。正文中使用从 `/images/` 开始的路径，图片前后各留一行空行：
+
+```md
+![替代文字](/images/文章标题/文章标题-01.jpg "在这里写图注")
+
+![](/images/文章标题/文章标题-02.jpg "")
+```
+
+方括号内是供读屏或加载失败时使用的替代文字。路径后的双引号内是图片下方的图注，留空时不占位置。图片逐张居中、等比显示，随屏幕宽度缩小，接近阅读位置时才加载。与文字混排的行内图片仍按普通 Markdown 显示。
+
 ## 网站版本与回退
 
 网站采用「主版本.次版本」。整体界面大改时主版本加一、次版本归零；同一代界面的小更新只递增次版本。例如，2.3 之后的小更新为 2.4，下一次整体改版为 3.0。一次发布中的分步提交共用一个版本号。
 
 | 版本 | Git 标签 | 原标签 | 发布内容 |
 | --- | --- | --- | --- |
+| 2.4 | `site-v2.4` | — | Markdown 文章配图、图注与《我还有几片扬州的秋天》六张原图 |
 | 2.3 | `site-v2.3` | `site-v1.6` | 英文名、版权署名、文章语言提示及版本号校正 |
 | 2.2 | `site-v2.2` | `site-v1.5` | 首页留白、导航对齐及书本图标 |
 | 2.1 | `site-v2.1` | `site-v1.4` | 导航、配色、联系方式及协作署名 |
@@ -47,19 +60,19 @@ git config --local core.hooksPath .githooks
 
 旧标签保留原始发布记录。2.0 至 2.2 的新旧标签指向相同提交，检出历史快照时页脚仍显示当时的旧编号。2.3 包含页脚和版本说明的校正，这次校正不另计一次小更新。
 
-### 回退示例：从 2.3 恢复至 2.2
+### 回退示例：从 2.4 恢复至 2.3
 
-在 `main` 上确认没有其他暂存或已跟踪文件的改动。以下命令会还原 2.2 的原始快照，包括当时的版本说明和页脚编号。若只需撤销英文导航文字和宽度调整，可改为单独执行 `git revert 9efb456`，保留姓名修正。
+在 `main` 上确认没有其他暂存或已跟踪文件的改动。以下命令会撤销配图和框架两次提交，恢复 2.3 的文章、框架和版本说明。若只需撤下扬州一文的六张照片，改用 `git revert --no-commit site-v2.4`，保留框架的配图功能。
 
 ```sh
 git fetch origin --tags
 git switch main
 git pull --ff-only
 git status --short
-git revert --no-commit site-v2.2..site-v2.3
+git revert --no-commit site-v2.3..site-v2.4
 git diff --cached --name-only
 npm run build
-git commit -m "revert: restore site-v2.2"
+git commit -m "revert: restore site-v2.3"
 git push origin main
 ```
 

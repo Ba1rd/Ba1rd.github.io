@@ -24,7 +24,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useRoute } from 'vue-router'
-import { marked } from 'marked'
+import { articleMarkdown } from '../data/articleMarkdown'
 import { getArticleBySlug } from '../data/articles'
 import NotFoundView from './NotFoundView.vue'
 
@@ -33,7 +33,7 @@ const route = useRoute()
 const article = computed(() => getArticleBySlug(String(route.params.slug)))
 
 const renderedContent = computed(() =>
-  article.value ? marked.parse(article.value.content) : '',
+  article.value ? articleMarkdown.parse(article.value.content) : '',
 )
 
 function formatDate(date: string) {
